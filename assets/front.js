@@ -12,6 +12,25 @@ const d=$('media'),p=$('player'),f=$('lookup'),slides=els('[data-slide]');let im
 els('dialog').forEach(m=>{m.querySelector('[data-close]').onclick=()=>m.close();m.addEventListener('click',e=>{if(e.target===m&&!(e.clientX>m.getBoundingClientRect().left&&e.clientX<m.getBoundingClientRect().right&&e.clientY>m.getBoundingClientRect().top&&e.clientY<m.getBoundingClientRect().bottom))m.close()})});
 $('watch').onclick=e=>{if(!d.showModal||(!p.canPlayType('video/mp4')&&!p.canPlayType('video/webm')))return;e.preventDefault();$('clip').hidden=false;$('photo').hidden=true;$('mediaTitle').textContent='60 秒示範｜紫印紅心 Q';d.showModal();if(p.ended)p.currentTime=0;p.play().catch(()=>{});};
 d.onclose=()=>p.pause();
+let cue=-1;
+function sync(override){
+ let t=typeof override==='number'?override:p.currentTime;
+ let i=Math.max(0,captions.filter(v=>v[0]<=t+.001).length-1);
+ if(i!==cue){
+  cue=i;
+  const [start,headline,caption]=captions[i];
+  $('cueName').textContent='0:'+String(start).padStart(2,'0')+'　'+headline;
+  $('caption').textContent=caption;
+ }
+ $('prevCue').disabled=i===0||!p.readyState;
+ $('nextCue').disabled=i===captions.length-1||!p.readyState;
+}
+function seekCue(step){
+ let where=captions[cue+step];if(!where||!p.readyState)return;
+ p.pause();p.currentTime=where[0]+.18;sync(p.currentTime);
+}
+$('prevCue').onclick=()=>seekCue(-1);$('nextCue').onclick=()=>seekCue(1);
+for(const ev of ['loadedmetadata','canplay','timeupdate','seeked','pause','ended'])p.addEventListener(ev,sync);sync();
 function photo(i){
  if(i<0||i>=slides.length)return;imgNo=i;
  const b=slides[i],child=b.querySelector('img'),s=b.parentElement;

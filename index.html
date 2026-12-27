@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="小丑牌 SL 手冊，紅心 Q 收藏翻頁教學">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 </head>
 <body id="top">
 <svg class="spr" aria-hidden="true" width="0" height="0"><defs>
@@ -129,6 +129,7 @@
 <footer><div class="width row"><div><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="34" height="36">小丑牌 <span>SL</span> 手冊</a><p>玩家自製・非官方教學　｜　不讀取存檔，不需要登入。</p></div><a class="back" href="#top">回頂端 ↑</a></div></footer>
 <dialog id="media" aria-labelledby="mediaTitle"><div class="dialogHead"><h2 id="mediaTitle">操作說明</h2><button class="close" aria-label="關閉" data-close><svg><use href="#s-x"/></svg></button></div>
 <div class="clip" id="clip" hidden><video id="player" controls playsinline preload="none" poster="assets/poster.webp" aria-label="紅心 Q 圖解教學，60 秒，有繁中字幕，無聲" width="1600" height="900"><source src="assets/lesson.mp4" type='video/mp4; codecs="avc1.640028"'><source src="assets/lesson.webm" type='video/webm; codecs="vp9"'><track kind="captions" srclang="zh-Hant" label="繁體中文" src="assets/lesson.vtt"></video>
+<div class="videoAid"><button type="button" id="prevCue" aria-label="影片上一段">← 上一段</button><div><strong id="cueName"></strong><p id="caption"></p></div><button type="button" id="nextCue" aria-label="影片下一段">下一段 →</button></div>
 <div class="dialogFoot"><span>無聲字幕版・操作示意，非實機錄影</span><a class="textBtn" href="assets/lesson.mp4" download="Balatro-SL-KM49B8EC.mp4"><svg><use href="#s-download"/></svg>下載影片</a></div></div>
 <div id="photo" hidden><img id="large" alt="" width="900" height="460"><p id="mediaDesc"></p><div class="dialogFoot"><button id="before" class="textBtn">← 上一步</button><span id="progress"></span><button id="after" class="textBtn">下一步 →</button></div></div>
 </dialog>
@@ -136,5 +137,5 @@
 <div class="searchBody"><label for="term">輸入完整或部分種子、牌名、關鍵字</label><input type="search" id="term" autocomplete="off" spellcheck="false" placeholder="例：KM49B8EC、藍圖、紅印" maxlength="40"><div class="suggestions"><button>藍圖</button><button>紅印</button><button>靈質</button><button>金 K</button><button>鋼</button></div>
 <div class="resultCount" id="count" role="status"></div><div id="found"></div><p>只查已整理的案例，不是任意種子預測器。種子裡的 O 是英文字母。</p></div></dialog>
 <div id="toast" role="status"></div>
-<script src="assets/sample.js"></script><script src="assets/front.js"></script>
+<script src="assets/sample.js?v=2"></script><script src="assets/front.js?v=2"></script>
 </body></html>
